@@ -1,23 +1,17 @@
 # Kettu Voice FX
 
-A Kettu/Vendetta-style folder plugin package.
+Standalone Vendetta-style plugin folder for Kettu.
 
 ## Install URL
 
-`https://br996fnhcj-collab.github.io/Kettu-Voice-FX/`
+`https://br996fnhcj-collab.github.io/Kettu-Voice-FX/plugin/`
 
-The plugin files are published at the root of this GitHub Pages project. Do not append another `Kettu-Voice-FX/` segment.
+## Package
 
-## Current functionality
+- `manifest.json` declares the plugin and its entry point.
+- `index.js` is an ES module with a default plugin export.
+- GitHub Actions publishes the plugin folder without nesting it twice.
 
-This build is a diagnostic scaffold. It provides a settings screen and explains the current limitation: the JavaScript plugin layer does not expose the native iOS microphone audio stream for live pitch, robot, or deep-voice processing. It does not claim to change microphone audio.
+## Current capability
 
-## Files
-
-- `plugin/manifest.json` — plugin metadata.
-- `plugin/index.js` — plugin entry point.
-- `.github/workflows/pages.yml` — publishes the plugin files to the Pages project root.
-
-## Publishing
-
-Set GitHub Pages source to **GitHub Actions**. Every push to `main` deploys the plugin.
+This is a real plugin package and provides a settings/status screen. It does not apply live microphone effects. The external JavaScript plugin interface does not expose the native iOS microphone audio stream, so pitch shifting and voice effects require native integration that this package does not contain.
