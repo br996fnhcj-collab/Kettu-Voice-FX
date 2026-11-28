@@ -1,23 +1,23 @@
 # Kettu Voice FX
 
-Kettu/Vendetta-style folder plugin.
+A Kettu/Vendetta-style folder plugin package.
 
 ## Install URL
 
-`https://br996fnhcj-collab.github.io/Kettu-Voice-FX/Kettu-Voice-FX/`
+`https://br996fnhcj-collab.github.io/Kettu-Voice-FX/`
 
-The Pages workflow publishes the plugin at its own folder path, matching the URL style used by other Kettu plugins.
+The plugin files are published at the root of this GitHub Pages project. Do not append another `Kettu-Voice-FX/` segment.
 
 ## Current functionality
 
-This is currently a diagnostic scaffold. It displays a settings page and explains that the JavaScript plugin API does not expose the native iOS microphone audio stream for live pitch/robot/deep-voice processing. It does not claim to change microphone audio.
+This build is a diagnostic scaffold. It provides a settings screen and explains the current limitation: the JavaScript plugin layer does not expose the native iOS microphone audio stream for live pitch, robot, or deep-voice processing. It does not claim to change microphone audio.
 
 ## Files
 
 - `plugin/manifest.json` — plugin metadata.
 - `plugin/index.js` — plugin entry point.
-- `.github/workflows/pages.yml` — publishes the plugin folder to GitHub Pages.
+- `.github/workflows/pages.yml` — publishes the plugin files to the Pages project root.
 
 ## Publishing
 
-GitHub Pages source must be set to **GitHub Actions**. Every push to `main` deploys the plugin folder.
+Set GitHub Pages source to **GitHub Actions**. Every push to `main` deploys the plugin.
