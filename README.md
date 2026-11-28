@@ -1,36 +1,40 @@
-# Kettu Voice FX Engine
+# Kettu Voice FX
 
-Native PCM-processing prototype for the Kettu Voice FX project.
+Project for investigating live voice effects in Kettu on iOS.
 
-## Current status
+## Honest status
 
-- Swift Package source and XCTest coverage are now committed.
-- Robot mode uses ring modulation.
-- Deep and Chipmunk are experimental variable-rate resampling modes; pitch and timing change together.
-- This is a DSP library, not a Kettu plugin and not a live Discord microphone changer.
+- The external Kettu plugin is built and published. It is a status/compatibility screen only; it does not change microphone audio.
+- The C++ DSP core implements Bypass and Robot (ring modulation). Its compile and unit-test workflow has passed on GitHub Actions.
+- Deep and Chipmunk are not implemented in the C++ real-time core.
+- The separate Swift package is an experimental PCM prototype, not connected to Kettu and not suitable as a real-time audio callback implementation in its current form.
+- There is no installable native iOS package and no verified live microphone integration.
 
-## Important limitation
+## Install the current Kettu plugin
 
-Kettu external plugins run JavaScript/TypeScript. A plugin URL cannot load arbitrary Swift code into the iOS app. Live microphone processing requires a separately built native iOS integration and a verified connection to the audio path used by the exact installed Kettu/Discord version.
+Paste this folder URL into Kettu > Settings > Plugins > +:
 
-## Build and test
+    https://raw.githubusercontent.com/br996fnhcj-collab/Kettu-Voice-FX/dist/kettu-voice-fx/
 
-Requires Swift 5.9 or newer:
+It confirms that Kettu can load the plugin. It does not activate voice effects.
 
-    swift test
+## Why live effects are not available yet
 
-## Files
+Kettu's external plugin runtime is JavaScript. The public native modules exposed by the Kettu source inspected for this project cover app/device information, storage, files, themes, and bundle updates; no supported microphone PCM processing API is exposed there.
 
-- `Package.swift` — Swift package definition.
-- `Sources/KettuVoiceFX/VoiceFXEngine.swift` — PCM processor.
-- `Tests/KettuVoiceFXTests/VoiceFXEngineTests.swift` — unit tests.
-- `.github/workflows/swift-tests.yml` — macOS CI test workflow.
-- `INTEGRATION.md` — remaining native integration requirements.
+A real live changer therefore needs a native iOS component integrated into a supported KettuTweak/app build, plus a verified outgoing-audio callback for the exact Discord/Kettu version. A standalone plugin URL cannot install or load Swift/C++ code into the app.
 
-## API example
+## DSP core
 
-    let engine = VoiceFXEngine(sampleRate: 48_000, channels: 1)
-    engine.mode = .robot
-    engine.process(&pcm)
+- `native-engine/Sources/VoiceFXDSP.hpp` and `.cpp`: portable C++17 PCM processor. Robot and bypass are implemented.
+- `native-engine/Tests/VoiceFXDSPTests.cpp`: portable tests.
+- `.github/workflows/test-engine.yml`: successful macOS/Linux-independent C++ CI compile/test workflow.
 
-The caller must provide PCM buffers. Microphone capture, audio routing, Discord integration, signing, and installation are not included.
+Run the core tests with:
+
+    c++ -std=c++17 -Wall -Wextra -Werror -pedantic native-engine/Sources/VoiceFXDSP.cpp native-engine/Tests/VoiceFXDSPTests.cpp -o voicefx-tests
+    ./voicefx-tests
+
+## Integration plan
+
+See `native-engine/INTEGRATION.md`. The missing work is a supported native bridge and end-to-end audio-path integration, not another JavaScript settings screen.
