@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "plugin/**"
+      - "site/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -28,10 +29,15 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Upload plugin artifact
+      - name: Prepare plugin directory
+        run: |
+          mkdir -p site/Kettu-Voice-FX
+          cp plugin/manifest.json site/Kettu-Voice-FX/manifest.json
+          cp plugin/index.js site/Kettu-Voice-FX/index.js
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: plugin
+          path: site
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
