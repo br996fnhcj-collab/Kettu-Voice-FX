@@ -1,10 +1,9 @@
 {
   "name": "Kettu Voice FX",
-  "description": "A Kettu iOS plugin diagnostic for microphone-processing compatibility.",
-  "authors": [
-    {
-      "name": "Kettu Voice FX contributors"
-    }
-  ],
-  "main": "index.js"
+  "description": "Voice FX compatibility status for Kettu.",
+  "authors": [{ "name": "Kettu Voice FX contributors" }],
+  "main": "index.js",
+  "vendetta": {
+    "icon": "ic_microphone"
+  }
 }
