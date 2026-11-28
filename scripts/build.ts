@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { runInNewContext } from "node:vm";
 
 const root = process.cwd();
 const id = "kettu-voice-fx";
@@ -31,8 +32,36 @@ if (checkManifest.main !== "index.js" || !checkManifest.hash || !js.length) {
   throw new Error("Built plugin package failed manifest validation.");
 }
 
-console.log("Built Kettu Vendetta plugin:");
+// Execute the exact expression shape used by Kettu's Vendetta loader.
+const mockReact = {
+  createElement: (type, props, ...children) => ({ type, props, children }),
+};
+const mockVendetta = {
+  metro: {
+    common: {
+      React: mockReact,
+      ReactNative: { ScrollView: "ScrollView", View: "View", Text: "Text" },
+    },
+  },
+  logger: { info() {}, warn() {}, error() {} },
+};
+const instantiate = new Function("vendetta", "return " + js);
+const plugin = instantiate(mockVendetta);
+if (!plugin || typeof plugin.onLoad !== "function" ||
+    typeof plugin.onUnload !== "function" ||
+    typeof plugin.settings !== "function") {
+  throw new Error("Kettu runtime contract test failed: plugin instance shape is invalid.");
+}
+const settingsTree = plugin.settings();
+if (!settingsTree || settingsTree.type !== "ScrollView") {
+  throw new Error("Kettu runtime contract test failed: settings component did not render.");
+}
+plugin.onLoad();
+plugin.onUnload();
+
+console.log("Built and runtime-tested Kettu Vendetta plugin:");
 console.log(" - dist/kettu-voice-fx/manifest.json");
 console.log(" - dist/kettu-voice-fx/index.js");
 console.log(" - main: " + checkManifest.main);
 console.log(" - sha256: " + checkManifest.hash);
+console.log(" - expression, lifecycle, and settings render: PASS");
