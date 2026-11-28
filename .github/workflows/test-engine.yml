@@ -1,0 +1,27 @@
+name: Test native Voice FX DSP
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "native-engine/**"
+      - ".github/workflows/test-engine.yml"
+  pull_request:
+    paths:
+      - "native-engine/**"
+      - ".github/workflows/test-engine.yml"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile DSP and tests
+        run: |
+          c++ -std=c++17 -Wall -Wextra -Werror -pedantic \
+            native-engine/Sources/VoiceFXDSP.cpp \
+            native-engine/Tests/VoiceFXDSPTests.cpp \
+            -o /tmp/voicefx-tests
+      - name: Run tests
+        run: /tmp/voicefx-tests
