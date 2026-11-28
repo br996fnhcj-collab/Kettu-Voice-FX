@@ -1,17 +1,28 @@
 # Kettu Voice FX
 
-Standalone Vendetta-style plugin folder for Kettu.
+This project now follows the source/build layout used by the public RevengePlugins QuickDelete project.
 
 ## Install URL
 
-`https://br996fnhcj-collab.github.io/Kettu-Voice-FX/plugin/`
+`https://br996fnhcj-collab.github.io/Kettu-Voice-FX/kettu-voice-fx/`
 
-## Package
+## Project structure
 
-- `manifest.json` declares the plugin and its entry point.
-- `index.js` is an ES module with a default plugin export.
-- GitHub Actions publishes the plugin folder without nesting it twice.
+- `plugins/kettu-voice-fx/manifest.json` — plugin metadata and source entry point.
+- `plugins/kettu-voice-fx/src/index.ts` — plugin lifecycle entry point.
+- `plugins/kettu-voice-fx/src/Settings.tsx` — settings screen.
+- `scripts/build.ts` — TypeScript/TSX bundler, based on the reference build script.
+- `package.json` and `tsconfig.json` — build setup.
+- `.github/workflows/pages.yml` — build and deploy automation.
 
-## Current capability
+## Build
 
-This is a real plugin package and provides a settings/status screen. It does not apply live microphone effects. The external JavaScript plugin interface does not expose the native iOS microphone audio stream, so pitch shifting and voice effects require native integration that this package does not contain.
+`bun install`
+
+`bun run build`
+
+The generated installable folder is `dist/kettu-voice-fx/`, containing `manifest.json` and compiled `index.js`.
+
+## Current functionality
+
+The plugin provides lifecycle hooks and a status/settings screen. Live microphone processing is not implemented: the QuickDelete reference demonstrates plugin loading, patching, storage, and settings, but does not document an API for processing iOS microphone audio.
