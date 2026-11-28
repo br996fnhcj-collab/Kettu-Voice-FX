@@ -1,0 +1,13 @@
+{
+  "name": "Kettu Voice FX",
+  "description": "A diagnostic companion for Kettu on iOS. It reports the current plugin-layer limitation and does not pretend to alter microphone audio.",
+  "authors": [
+    {
+      "name": "Kettu Voice FX contributors"
+    }
+  ],
+  "main": "index.js",
+  "vendetta": {
+    "icon": "https://raw.githubusercontent.com/br996fnhcj-collab/Kettu-Voice-FX/main/assets/icon.png"
+  }
+}
