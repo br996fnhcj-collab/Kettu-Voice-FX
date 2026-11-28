@@ -1,28 +1,36 @@
-# Kettu Voice FX
+# Kettu Voice FX Engine
 
-This project now follows the source/build layout used by the public RevengePlugins QuickDelete project.
+Native PCM-processing prototype for the Kettu Voice FX project.
 
-## Install URL
+## Current status
 
-`https://br996fnhcj-collab.github.io/Kettu-Voice-FX/kettu-voice-fx/`
+- Swift Package source and XCTest coverage are now committed.
+- Robot mode uses ring modulation.
+- Deep and Chipmunk are experimental variable-rate resampling modes; pitch and timing change together.
+- This is a DSP library, not a Kettu plugin and not a live Discord microphone changer.
 
-## Project structure
+## Important limitation
 
-- `plugins/kettu-voice-fx/manifest.json` — plugin metadata and source entry point.
-- `plugins/kettu-voice-fx/src/index.ts` — plugin lifecycle entry point.
-- `plugins/kettu-voice-fx/src/Settings.tsx` — settings screen.
-- `scripts/build.ts` — TypeScript/TSX bundler, based on the reference build script.
-- `package.json` and `tsconfig.json` — build setup.
-- `.github/workflows/pages.yml` — build and deploy automation.
+Kettu external plugins run JavaScript/TypeScript. A plugin URL cannot load arbitrary Swift code into the iOS app. Live microphone processing requires a separately built native iOS integration and a verified connection to the audio path used by the exact installed Kettu/Discord version.
 
-## Build
+## Build and test
 
-`bun install`
+Requires Swift 5.9 or newer:
 
-`bun run build`
+    swift test
 
-The generated installable folder is `dist/kettu-voice-fx/`, containing `manifest.json` and compiled `index.js`.
+## Files
 
-## Current functionality
+- `Package.swift` — Swift package definition.
+- `Sources/KettuVoiceFX/VoiceFXEngine.swift` — PCM processor.
+- `Tests/KettuVoiceFXTests/VoiceFXEngineTests.swift` — unit tests.
+- `.github/workflows/swift-tests.yml` — macOS CI test workflow.
+- `INTEGRATION.md` — remaining native integration requirements.
 
-The plugin provides lifecycle hooks and a status/settings screen. Live microphone processing is not implemented: the QuickDelete reference demonstrates plugin loading, patching, storage, and settings, but does not document an API for processing iOS microphone audio.
+## API example
+
+    let engine = VoiceFXEngine(sampleRate: 48_000, channels: 1)
+    engine.mode = .robot
+    engine.process(&pcm)
+
+The caller must provide PCM buffers. Microphone capture, audio routing, Discord integration, signing, and installation are not included.
