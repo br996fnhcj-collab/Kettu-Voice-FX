@@ -2,9 +2,7 @@
   "name": "Kettu Voice FX",
   "description": "Kettu plugin loading test and Voice FX status panel.",
   "authors": [
-    {
-      "name": "Kettu Voice FX"
-    }
+    { "name": "Kettu Voice FX" }
   ],
   "main": "index.js",
   "hash": "GENERATED_BY_BUILD",
