@@ -1,12 +1,14 @@
-name: Deploy plugin to GitHub Pages
+name: Build and deploy Kettu Voice FX
 
 on:
   push:
     branches: [main]
     paths:
-      - "plugin/**"
+      - "plugins/**"
+      - "scripts/**"
+      - "package.json"
+      - "tsconfig.json"
       - ".github/workflows/pages.yml"
-      - "README.md"
   workflow_dispatch:
 
 permissions:
@@ -19,26 +21,38 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build-and-deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.1.29
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Build plugin bundle
+        run: bun run build
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Prepare plugin folder
+
+      - name: Prepare Pages artifact
         run: |
-          mkdir -p site/plugin
-          cp plugin/manifest.json site/plugin/manifest.json
-          cp plugin/index.js site/plugin/index.js
+          mkdir -p site/kettu-voice-fx
+          cp dist/kettu-voice-fx/manifest.json site/kettu-voice-fx/manifest.json
+          cp dist/kettu-voice-fx/index.js site/kettu-voice-fx/index.js
           cp README.md site/README.md
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
