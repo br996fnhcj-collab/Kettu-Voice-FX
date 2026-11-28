@@ -17,11 +17,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Compile DSP and tests
-        run: |
-          c++ -std=c++17 -Wall -Wextra -Werror -pedantic \
-            native-engine/Sources/VoiceFXDSP.cpp \
-            native-engine/Tests/VoiceFXDSPTests.cpp \
-            -o /tmp/voicefx-tests
-      - name: Run tests
-        run: /tmp/voicefx-tests
+      - name: Configure native engine
+        run: cmake -S native-engine -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build DSP and C API tests
+        run: cmake --build build --config Release --parallel
+      - name: Run native tests
+        run: ctest --test-dir build --output-on-failure
