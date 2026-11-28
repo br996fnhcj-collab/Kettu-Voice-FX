@@ -1,12 +1,13 @@
 {
   "name": "Kettu Voice FX",
-  "description": "Voice effects plugin settings and compatibility status for Kettu.",
+  "description": "Kettu plugin loading test and Voice FX status panel.",
   "authors": [
     {
       "name": "Kettu Voice FX"
     }
   ],
-  "main": "src/index.ts",
+  "main": "index.js",
+  "hash": "GENERATED_BY_BUILD",
   "vendetta": {
     "icon": "ic_microphone"
   }
