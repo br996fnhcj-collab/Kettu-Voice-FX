@@ -25,7 +25,7 @@ Kettu plugins execute in the JavaScript layer. The public plugin interface does 
 4. Wait for the workflow named **Deploy plugin to GitHub Pages** to finish.
 5. The plugin install URL will be:
 
-   `https://br996fnhcj-collab.github.io/Kettu-Voice-FX/plugin/`
+   `https://br996fnhcj-collab.github.io/Kettu-Voice-FX/`
 
 6. In Kettu, open **Settings → Plugins → +**, paste the URL, install, then enable it.
 
