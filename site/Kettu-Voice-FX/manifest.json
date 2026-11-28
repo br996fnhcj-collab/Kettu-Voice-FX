@@ -1,0 +1,6 @@
+{
+  "name": "Kettu Voice FX",
+  "description": "A Kettu plugin diagnostic for iOS microphone-processing compatibility.",
+  "authors": [{ "name": "Kettu Voice FX contributors" }],
+  "main": "index.js"
+}
