@@ -1,0 +1,14 @@
+{
+  "name": "Kettu Voice FX",
+  "description": "Kettu plugin loading test and Voice FX status panel.",
+  "authors": [
+    {
+      "name": "Kettu Voice FX"
+    }
+  ],
+  "main": "index.js",
+  "hash": "2510f2f41a2999cb98596c94c2095186e70baeffab2181603b29bdff7bcc16b8",
+  "vendetta": {
+    "icon": "ic_microphone"
+  }
+}
